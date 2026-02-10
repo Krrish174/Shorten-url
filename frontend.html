@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple URL Shortener</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>URL Shortener</h1>
+        <p class="subtitle">
+            Paste a long link below and I’ll turn it into something short and easy to share.
+        </p>
+        <form method="post" action="/shorten">
+            <input 
+                type="text" 
+                name="url" 
+                placeholder="https://example.com/some/very/long/link"
+                required
+            >
+            <button type="submit">Shorten link</button>
+        </form>
+        {% if short_url %}
+        <div class="result">
+            <p class="label">Your shortened link is ready:</p>
+            <div class="links">
+                <p>
+                    <span>Original:</span><br>
+                    <a href="{{ original_url }}" target="_blank">
+                        {{ original_url }}
+                    </a>
+                </p>
+
+                <p>
+                    <span>Short:</span><br>
+                    <a href="{{ short_url }}" target="_blank">
+                        {{ short_url }}
+                    </a>
+                </p>
+            </div>
+        </div>
+        {% endif %}
+        <p class="footer">
+            Built with Python & FastAPI · Just a small utility project 🙂
+        </p>
+    </div>
+</body>
+</html>
